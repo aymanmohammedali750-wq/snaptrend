@@ -6,14 +6,14 @@
   <title>snaptrend.online — لوحة تحكم السوشيال ميديا الذكية</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --panel: #121826;
-      --panel-2: #171f33;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #eef2ff;
-      --muted: #9aa6c2;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
+      --bg: #0b0c0e;
+      --panel: #14161a;
+      --panel-2: #1c1f26;
+      --border: rgba(250, 204, 21, 0.16);
+      --text: #f8fafc;
+      --muted: #a1a1aa;
+      --accent: #eab308;
+      --accent-2: #facc15;
       --success: #22c55e;
       --warn: #f59e0b;
       --fb: #1877f2;
@@ -24,8 +24,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top right, rgba(99,102,241,0.16), transparent 40%),
-                  radial-gradient(circle at bottom left, rgba(34,211,238,0.12), transparent 40%),
+      background: radial-gradient(circle at top right, rgba(250,204,21,0.13), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(234,179,8,0.08), transparent 40%),
                   var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -40,7 +40,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 20px;
-      background: rgba(18, 24, 38, 0.9);
+      background: rgba(20, 22, 26, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -51,8 +51,8 @@
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
     .brand-badge {
       width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; color: #070b14; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      display: grid; place-items: center; color: #0b0c0e; font-weight: 900;
     }
 
     .socials { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -61,24 +61,28 @@
       border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
       display: inline-flex; align-items: center; gap: 6px;
     }
+    .icon-svg { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; }
 
     .key-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .key-box input, .key-box select {
+    .key-box input {
+      width: 220px;
       background: var(--bg); border: 1px solid var(--border); color: var(--text);
       padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; outline: none;
     }
-    .key-box input { width: 220px; }
-    .key-box select { width: auto; min-width: 185px; }
-    .key-box input:focus, .key-box select:focus { border-color: var(--accent-2); }
+    .key-box input:focus { border-color: var(--accent-2); }
 
     button {
       cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px;
       font-size: 0.88rem; font-weight: 600; color: var(--text);
       background: var(--panel-2); border: 1px solid var(--border); transition: 0.15s ease;
     }
-    button:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.22); }
+    button:hover { transform: translateY(-1px); border-color: rgba(250,204,21,0.45); }
     button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    button.primary { background: linear-gradient(135deg, var(--accent), #4f46e5); border-color: transparent; }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #0b0c0e;
+      border-color: transparent;
+    }
 
     .layout { display: grid; grid-template-columns: 270px 1fr; flex: 1; min-height: calc(100vh - 66px); }
     .sidebar {
@@ -90,7 +94,7 @@
       background: var(--panel-2); border: 1px solid var(--border);
       border-radius: 14px; padding: 12px; margin-bottom: 8px;
     }
-    .user-card .name { font-weight: 700; font-size: 0.98rem; }
+    .user-card .name { font-weight: 700; font-size: 0.98rem; color: var(--accent-2); }
     .user-card .phone { color: var(--muted); font-size: 0.84rem; margin-top: 3px; direction: ltr; text-align: right; }
 
     .nav-btn {
@@ -99,8 +103,8 @@
       background: transparent; border-color: transparent; color: var(--muted);
     }
     .nav-btn.active {
-      background: rgba(99, 102, 241, 0.16); color: var(--text);
-      border-color: rgba(99, 102, 241, 0.35);
+      background: rgba(250, 204, 21, 0.15); color: var(--accent-2);
+      border-color: rgba(250, 204, 21, 0.35);
     }
 
     .content { padding: 22px; max-width: 1150px; width: 100%; margin: 0 auto; }
@@ -108,15 +112,19 @@
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .grid-4 {
+    .grid-4, .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .stat-num { font-size: 1.8rem; font-weight: 800; margin-top: 6px; }
+    #tab-dashboard .grid-3 .card { display: block; min-height: 150px; color: var(--text); overflow: visible; }
+    .stat-num { font-size: 1.8rem; font-weight: 800; margin-top: 6px; color: var(--accent-2); }
     .stat-sub { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+    .source-note { color: #cbd5e1; font-size: 0.78rem; margin-top: 8px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 8px; }
 
     .bar-row { margin-bottom: 14px; }
     .bar-head { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
@@ -148,25 +156,45 @@
   </style>
 </head>
 <body>
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="icon-fb" viewBox="0 0 24 24">
+      <path fill="#1877F2" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+      <path fill="#FFFFFF" d="M16.671 15.563l.532-3.49h-3.328V9.805c0-.956.465-1.886 1.956-1.886h1.513v-2.97s-1.374-.236-2.686-.236c-2.741 0-4.533 1.672-4.533 4.697v2.663H7.078v3.49h3.047V24a12.09 12.09 0 003.75 0v-8.437h2.796z"/>
+    </symbol>
+    <symbol id="icon-ig" viewBox="0 0 24 24">
+      <defs>
+        <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F58529"/>
+          <stop offset="50%" stop-color="#DD2A7B"/>
+          <stop offset="100%" stop-color="#8134AF"/>
+        </linearGradient>
+      </defs>
+      <rect width="24" height="24" rx="6" fill="url(#igGrad)"/>
+      <circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="17.6" cy="6.4" r="1.35" fill="#fff"/>
+      <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#fff" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-tt" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="6" fill="#010101"/>
+      <path fill="#25F4EE" d="M16.6 5.2a3.7 3.7 0 002.6 1.1v2.6a6.2 6.2 0 01-2.6-.6v5.4a5.2 5.2 0 11-5.2-5.2c.3 0 .6 0 .9.1v2.7a2.6 2.6 0 101.7 2.5V4.5h2.6v.7z"/>
+      <path fill="#FE2C55" d="M15.8 5.2a3.7 3.7 0 002.6 1.1v1.9a6.2 6.2 0 01-2.6-.6v6.1a5.2 5.2 0 01-5.8 5.1 5.2 5.2 0 006.6-5.1V7.6a6.2 6.2 0 002.6.6V5.6a3.7 3.7 0 01-3.4-.4z"/>
+    </symbol>
+  </svg>
+
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">ST</div>
       <span>snaptrend.online</span>
       <div class="socials" aria-label="المنصات المدعومة">
-        <span class="pill" style="border-color: rgba(24,119,242,0.4);">📘 فيسبوك</span>
-        <span class="pill" style="border-color: rgba(225,48,108,0.4);">📸 إنستغرام</span>
-        <span class="pill" style="border-color: rgba(0,242,234,0.4);">🎵 تيك توك</span>
+        <span class="pill" style="border-color: rgba(24,119,242,0.45);"><svg class="icon-svg"><use href="#icon-fb"/></svg> فيسبوك</span>
+        <span class="pill" style="border-color: rgba(225,48,108,0.45);"><svg class="icon-svg"><use href="#icon-ig"/></svg> إنستغرام</span>
+        <span class="pill" style="border-color: rgba(0,242,234,0.45);"><svg class="icon-svg"><use href="#icon-tt"/></svg> تيك توك</span>
       </div>
     </div>
 
     <div class="key-box">
-      <span class="pill"><span id="keyDot" class="status-dot"></span><span id="keyStatus">بدون مفتاح (BYOK)</span></span>
-      <input id="apiKeyInput" type="password" placeholder="أدخل مفتاح Gemini API (للجلسة فقط)" autocomplete="off" />
-      <select id="modelSelect" title="توجيه النماذج">
-        <option value="">تلقائي حسب التبويب (الأقل تكلفة)</option>
-      </select>
-      <button type="button" class="primary" id="btnSaveKey">حفظ واختبار</button>
-      <button type="button" id="btnClearKey">مسح</button>
+      <span class="pill"><span id="keyDot" class="status-dot"></span><span id="keyStatus">بانتظار الكود</span></span>
+      <input id="accessCodeInput" type="password" placeholder="أدخل كود الدخول" autocomplete="off" />
     </div>
   </header>
 
@@ -180,10 +208,10 @@
       <button type="button" class="nav-btn active" data-tab="dashboard"><span>📊 لوحة التحكم (إنفوغرافيك)</span></button>
       <button type="button" class="nav-btn" data-tab="copy"><span>✍️ كتابة نص احترافي</span></button>
       <button type="button" class="nav-btn" data-tab="image"><span>🖼️ ضبط الصورة والقياسات</span></button>
-      <button type="button" class="nav-btn" data-tab="reels"><span>🎬 تحويل الصورة إلى ريلز</span></button>
+      <button type="button" class="nav-btn" data-tab="replies"><span>💬 التعليقات والردود الذكية</span></button>
       <button type="button" class="nav-btn" data-tab="promo"><span>📣 الترويج</span></button>
       <button type="button" class="nav-btn" data-tab="ads"><span>📈 تحليل الإعلانات</span></button>
-      <button type="button" class="nav-btn" data-tab="speed"><span>⚡ فحص سرعة الموقع</span></button>
+      <button type="button" class="nav-btn" data-tab="ideas"><span>💡 أفكار منشورات</span></button>
     </aside>
 
     <main class="content">
@@ -191,40 +219,53 @@
         <div class="grid-4">
           <div class="card"><div class="stat-sub">نصوص مولّدة</div><div class="stat-num" id="statCopy">0</div><div class="stat-sub">تُحتسب عند التوليد الفعلي</div></div>
           <div class="card"><div class="stat-sub">صور مضبوطة</div><div class="stat-num" id="statImage">0</div><div class="stat-sub">تُحتسب عند التوليد الفعلي</div></div>
-          <div class="card"><div class="stat-sub">أفكار ريلز</div><div class="stat-num" id="statReels">0</div><div class="stat-sub">تُحتسب عند التوليد الفعلي</div></div>
-          <div class="card"><div class="stat-sub">حملات محلّلة</div><div class="stat-num" id="statAds">0</div><div class="stat-sub">تُحتسب عند التوليد الفعلي</div></div>
+          <div class="card"><div class="stat-sub">ردود ذكية</div><div class="stat-num" id="statReplies">0</div><div class="stat-sub">تُحتسب عند التوليد الفعلي</div></div>
+          <div class="card"><div class="stat-sub">حملات وأفكار</div><div class="stat-num" id="statAds">0</div><div class="stat-sub">تُحتسب عند التوليد الفعلي</div></div>
         </div>
 
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
             <h3>توزيع النشاط حسب المنصة (إنفوغرافيك حي)</h3>
-            <span class="stat-sub" id="dashHint">لا توجد عمليات توليد مسجلة بعد — أضف مفتاح API وابدأ التوليد.</span>
+            <span class="stat-sub" id="dashHint">لا توجد عمليات توليد مسجلة بعد — أضف كود الدخول وابدأ.</span>
           </div>
           <div class="bar-row">
-            <div class="bar-head"><span>فيسبوك (Facebook)</span><span id="pctFb">0%</span></div>
+            <div class="bar-head"><span><svg class="icon-svg" style="vertical-align:middle"><use href="#icon-fb"/></svg> فيسبوك (Facebook)</span><span id="pctFb">0%</span></div>
             <div class="bar-track"><div id="barFb" class="bar-fill" style="width: 0%; background: var(--fb);"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-head"><span>إنستغرام (Instagram)</span><span id="pctIg">0%</span></div>
+            <div class="bar-head"><span><svg class="icon-svg" style="vertical-align:middle"><use href="#icon-ig"/></svg> إنستغرام (Instagram)</span><span id="pctIg">0%</span></div>
             <div class="bar-track"><div id="barIg" class="bar-fill" style="width: 0%; background: var(--ig);"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-head"><span>تيك توك (TikTok)</span><span id="pctTt">0%</span></div>
+            <div class="bar-head"><span><svg class="icon-svg" style="vertical-align:middle"><use href="#icon-tt"/></svg> تيك توك (TikTok)</span><span id="pctTt">0%</span></div>
             <div class="bar-track"><div id="barTt" class="bar-fill" style="width: 0%; background: var(--tt);"></div></div>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom: 10px;">تحديث أو تصفير إحصائيات الجلسة</h3>
-          <div class="form-grid">
-            <div><label>نصوص مولّدة</label><input type="number" id="inCopy" value="0" min="0" /></div>
-            <div><label>صور مضبوطة</label><input type="number" id="inImage" value="0" min="0" /></div>
-            <div><label>أفكار ريلز</label><input type="number" id="inReels" value="0" min="0" /></div>
-            <div><label>حملات محلّلة</label><input type="number" id="inAds" value="0" min="0" /></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <h3>إحصائيات مستخدمي مواقع التواصل الاجتماعي في العراق</h3>
+            <span class="stat-sub">بيانات مرجعية تقديرية (يُرجى التحقق من أحدث تقارير السنة قبل النشر الإعلامي)</span>
           </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="primary" id="btnUpdateStats">تحديث الإنفوغرافيك</button>
-            <button type="button" id="btnResetStats">تصفير الجميع (0)</button>
+          <div class="grid-3" style="margin-bottom: 0;">
+            <div class="card" style="margin: 0; background: var(--panel-2);">
+              <div style="display:flex; align-items:center; gap:8px; font-weight:700;"><svg class="icon-svg"><use href="#icon-fb"/></svg> فيسبوك (Facebook)</div>
+              <div class="stat-num">~19.5M - 21M</div>
+              <div class="stat-sub">مستخدم نشط في العراق (نطاق إعلاني مرجعي)</div>
+              <div class="source-note">المصدر: DataReportal / Meta Ad Library (تقدير مرجعي)</div>
+            </div>
+            <div class="card" style="margin: 0; background: var(--panel-2);">
+              <div style="display:flex; align-items:center; gap:8px; font-weight:700;"><svg class="icon-svg"><use href="#icon-ig"/></svg> إنستغرام (Instagram)</div>
+              <div class="stat-num">~11M - 13M</div>
+              <div class="stat-sub">حساب إعلاني نشط في العراق</div>
+              <div class="source-note">المصدر: DataReportal / NapoleonCat (تقدير مرجعي)</div>
+            </div>
+            <div class="card" style="margin: 0; background: var(--panel-2);">
+              <div style="display:flex; align-items:center; gap:8px; font-weight:700;"><svg class="icon-svg"><use href="#icon-tt"/></svg> تيك توك (TikTok)</div>
+              <div class="stat-num">~24M - 28M</div>
+              <div class="stat-sub">مستخدم +18 في العراق (نطاق وصول إعلاني)</div>
+              <div class="source-note">المصدر: DataReportal / TikTok Ads Insights (تقدير مرجعي)</div>
+            </div>
           </div>
         </div>
       </section>
@@ -233,23 +274,37 @@
         <div class="card">
           <h2 style="margin-bottom: 12px;">كتابة نص احترافي</h2>
           <div class="form-grid">
-            <div><label>المنصة</label><select id="copyPlatform"><option>فيسبوك</option><option>إنستغرام</option><option>تيك توك</option></select></div>
-            <div><label>اللهجة / النبرة</label><select id="copyTone"><option>عراقية قريبة للجمهور</option><option>تسويقية مباشرة</option><option>رسمية احترافية</option></select></div>
+            <div>
+              <label>المنصة</label>
+              <select id="copyPlatform">
+                <option value="فيسبوك">فيسبوك</option>
+                <option value="إنستغرام">إنستغرام</option>
+                <option value="تيك توك">تيك توك</option>
+              </select>
+            </div>
+            <div>
+              <label>اختيار النص</label>
+              <select id="copyType">
+                <option value="النص التسويقي (الإعلاني)">النص التسويقي (الإعلاني)</option>
+                <option value="النص الرسمي (الإداري)">النص الرسمي (الإداري)</option>
+                <option value="النص الصحفي (الإعلامي)">النص الصحفي (الإعلامي)</option>
+                <option value="النص الإعلامي (العراقي التسويقي)">النص الإعلامي (العراقي التسويقي)</option>
+              </select>
+            </div>
           </div>
           <label>الموضوع أو المنتج</label>
-          <textarea id="copyPrompt" placeholder="مثال: إعلان بطولة سكيت بول مع 8 فرق مسجلة..."></textarea>
+          <textarea id="copyPrompt" placeholder="اكتب الموضوع أو المنتج أو التفاصيل المطلوبة..."></textarea>
           <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
             <button type="button" class="primary" id="btnGenCopy">توليد النص</button>
             <button type="button" class="copy-btn" data-target="out-copy">نسخ النص</button>
           </div>
-          <div id="out-copy" class="output">النتيجة ستظهر هنا...</div>
+          <div id="out-copy" class="output"></div>
         </div>
       </section>
 
       <section id="tab-image" class="tab-panel">
         <div class="card">
-          <h2 style="margin-bottom: 12px;">ضبط الصورة وتوزيع القياسات (عبر Gemini)</h2>
-
+          <h2 style="margin-bottom: 12px;">ضبط الصورة والقياسات</h2>
           <div class="form-grid">
             <div>
               <label>اختر الصورة الأصلية</label>
@@ -259,37 +314,32 @@
               <label>قياس المنصة المطلوب</label>
               <select id="imgRatio">
                 <optgroup label="فيسبوك (Facebook)">
-                  <option value="1200x630">بوست فيسبوك (1200×630)</option>
-                  <option value="1080x1350">بوست عمودي فيسبوك (1080×1350)</option>
-                  <option value="1080x1920">ستوري / ريلز فيسبوك (1080×1920 — 9:16)</option>
-                  <option value="820x312">غلاف صفحة فيسبوك (820×312)</option>
+                  <option value="1200x630" data-platform="فيسبوك">بوست فيسبوك (1200×630)</option>
+                  <option value="1080x1350" data-platform="فيسبوك">بوست عمودي فيسبوك (1080×1350)</option>
+                  <option value="1080x1920" data-platform="فيسبوك">ستوري / ريلز فيسبوك (1080×1920)</option>
+                  <option value="820x312" data-platform="فيسبوك">غلاف صفحة فيسبوك (820×312)</option>
                 </optgroup>
                 <optgroup label="إنستغرام (Instagram)">
-                  <option value="1080x1080">مربع إنستغرام (1080×1080 — 1:1)</option>
-                  <option value="1080x1350">بورتريه إنستغرام (1080×1350 — 4:5)</option>
-                  <option value="1080x1920">ستوري / ريلز إنستغرام (1080×1920 — 9:16)</option>
+                  <option value="1080x1080" data-platform="إنستغرام">مربع إنستغرام (1080×1080)</option>
+                  <option value="1080x1350" data-platform="إنستغرام">بورتريه إنستغرام (1080×1350)</option>
+                  <option value="1080x1920" data-platform="إنستغرام">ستوري / ريلز إنستغرام (1080×1920)</option>
                 </optgroup>
                 <optgroup label="تيك توك (TikTok)">
-                  <option value="1080x1920">فيديو / غلاف تيك توك (1080×1920 — 9:16)</option>
-                </optgroup>
-                <optgroup label="منصات أخرى">
-                  <option value="1280x720">يوتيوب ثمنيل (1280×720 — 16:9)</option>
-                  <option value="1200x627">لينكدإن بوست (1200×627)</option>
-                  <option value="1600x900">X / تويتر بوست (1600×900)</option>
+                  <option value="1080x1920" data-platform="تيك توك">فيديو / غلاف تيك توك (1080×1920)</option>
                 </optgroup>
               </select>
             </div>
             <div>
               <label>أسلوب التوزيع والهوامش</label>
               <select id="imgFillMode">
-                <option value="cover">ملء كامل القياس (بدون إطار أو حواف)</option>
-                <option value="blur">امتداد ضبابي ناعم (حفظ كامل العرض)</option>
+                <option value="cover">توزيع كامل متوازن (بدون إطار أو حواف)</option>
+                <option value="blur">امتداد ضبابي متناسق (حفظ كامل المحتوى)</option>
               </select>
             </div>
           </div>
 
           <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="primary" id="btnGenImage">توليد وضبط الصورة عبر Gemini</button>
+            <button type="button" class="primary" id="btnGenImage">ضبط وتوزيع الصورة للقياس</button>
             <button type="button" id="btnDlPng">تحميل PNG</button>
             <button type="button" id="btnDlWebp">تحميل WEBP</button>
           </div>
@@ -301,51 +351,58 @@
               <canvas id="resizeCanvas" style="max-width: 100%; max-height: 460px; border-radius: 10px; border: 1px solid var(--border); background: #070a12;"></canvas>
             </div>
             <div>
-              <div id="out-image" class="output" style="margin-top: 0;">ارفع صورة واختر القياس ثم اضغط "توليد وضبط الصورة عبر Gemini".</div>
+              <div id="out-image" class="output" style="margin-top: 0;"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="tab-reels" class="tab-panel">
+      <section id="tab-replies" class="tab-panel">
         <div class="card">
-          <h2 style="margin-bottom: 12px;">تحويل الصورة أو الفيديو إلى ريلز</h2>
+          <h2 style="margin-bottom: 12px;">التعليقات والردود الذكية</h2>
           <div class="form-grid">
             <div>
-              <label>ارفع صورة أو فيديو</label>
-              <input type="file" id="reelsFile" accept="image/*,video/*" />
+              <label>نوع الرد</label>
+              <select id="replyTone">
+                <option value="رسمي">رسمي</option>
+                <option value="لهجة عراقية">لهجة عراقية</option>
+                <option value="تسويقي">تسويقي</option>
+                <option value="مختصر">مختصر</option>
+              </select>
             </div>
             <div>
-              <label>المنصة المستهدفة</label>
-              <select id="reelsPlatform">
-                <option>إنستغرام ريلز</option>
-                <option>تيك توك</option>
-                <option>فيسبوك ريلز</option>
+              <label>هدف الرد</label>
+              <select id="replyGoal">
+                <option value="شكر">شكر</option>
+                <option value="توضيح">توضيح</option>
+                <option value="إقناع">إقناع</option>
+                <option value="معالجة الشكوى">معالجة الشكوى</option>
               </select>
             </div>
           </div>
-
-          <div id="reelsPreviewBox" class="card" style="display: none; margin: 10px 0 12px; padding: 12px; background: var(--bg); text-align: center;">
-            <img id="reelsPreviewImg" alt="معاينة الصورة" style="display: none; max-width: 100%; max-height: 320px; border-radius: 10px; margin: 0 auto;" />
-            <video id="reelsPreviewVid" controls style="display: none; max-width: 100%; max-height: 320px; border-radius: 10px; margin: 0 auto;"></video>
-          </div>
-
-          <label>ملاحظات أو فكرة إضافية (اختياري)</label>
-          <textarea id="reelsPrompt" placeholder="اختياري: اكتب أي تفاصيل تريد إضافتها للسيناريو أو الصوت..." style="min-height: 80px;"></textarea>
+          <label>نص التعليق أو الرسالة</label>
+          <textarea id="replyInput" placeholder="الصق تعليق أو رسالة العميل هنا..."></textarea>
           <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="primary" id="btnGenReels">توليد سيناريو الريلز من الملف</button>
-            <button type="button" class="copy-btn" data-target="out-reels">نسخ السيناريو</button>
+            <button type="button" class="primary" id="btnGenReply">توليد الرد الذكي</button>
+            <button type="button" class="copy-btn" data-target="out-replies">نسخ الرد</button>
           </div>
-          <div id="out-reels" class="output">ارفع صورة أو فيديو ثم اضغط "توليد سيناريو الريلز من الملف".</div>
+          <div id="out-replies" class="output"></div>
         </div>
       </section>
 
       <section id="tab-promo" class="tab-panel">
         <div class="card">
-          <h2 style="margin-bottom: 12px;">الترويج الذكي وبناء الحملة</h2>
+          <h2 style="margin-bottom: 12px;">الترويج وبناء خطة الحملة</h2>
           <div class="form-grid">
             <div><label>ارفع صورة أو فيديو (اختياري)</label><input type="file" id="promoFile" accept="image/*,video/*" /></div>
-            <div><label>نوع المنصة</label><select id="promoPlatform"><option value="فيسبوك">فيسبوك (Facebook)</option><option value="إنستغرام">إنستغرام (Instagram)</option><option value="تيك توك">تيك توك (TikTok)</option></select></div>
+            <div>
+              <label>نوع المنصة</label>
+              <select id="promoPlatform">
+                <option value="فيسبوك">فيسبوك (Facebook)</option>
+                <option value="إنستغرام">إنستغرام (Instagram)</option>
+                <option value="تيك توك">تيك توك (TikTok)</option>
+              </select>
+            </div>
             <div>
               <label>المحافظة أو المنطقة</label>
               <select id="promoLocation">
@@ -364,13 +421,13 @@
               </select>
             </div>
           </div>
-          <label>تفاصيل إضافية عن العرض أو المنتج (اختياري)</label>
-          <textarea id="promoPrompt" placeholder="مثال: إعلان افتتاح دورة، منتج، خصم، أو تفاصيل مهمة تذكرها في النص..."></textarea>
+          <label>تفاصيل العرض أو المنتج أو الطلب</label>
+          <textarea id="promoPrompt" placeholder="اكتب تفاصيل العرض أو المنتج أو الهدف الإعلاني..."></textarea>
           <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="primary" id="btnGenPromo">بناء النص وخطة الترويج</button>
+            <button type="button" class="primary" id="btnGenPromo">إعداد خطة الترويج</button>
             <button type="button" class="copy-btn" data-target="out-promo">نسخ الخطة</button>
           </div>
-          <div id="out-promo" class="output">النص الاحترافي وخطة الترويج والميزانية ستظهر هنا...</div>
+          <div id="out-promo" class="output"></div>
         </div>
       </section>
 
@@ -383,42 +440,60 @@
             <button type="button" class="primary" id="btnGenAds">تحليل الحملة</button>
             <button type="button" class="copy-btn" data-target="out-ads">نسخ التحليل</button>
           </div>
-          <div id="out-ads" class="output">النتيجة ستظهر هنا...</div>
+          <div id="out-ads" class="output"></div>
         </div>
       </section>
 
-      <section id="tab-speed" class="tab-panel">
+      <section id="tab-ideas" class="tab-panel">
         <div class="card">
-          <h2 style="margin-bottom: 12px;">فحص سرعة الموقع (تبويب مستقل)</h2>
-          <div class="form-grid"><div><label>رابط الموقع (URL)</label><input id="speedUrl" placeholder="https://snaptrend.online" /></div></div>
-          <button type="button" class="primary" id="btnSpeedCheck">فحص السرعة</button>
-          <div id="out-speed" class="output">أدخل الرابط واضغط "فحص السرعة".</div>
+          <h2 style="margin-bottom: 12px;">أفكار منشورات</h2>
+          <div class="form-grid">
+            <div>
+              <label>نوع مجال الصفحة</label>
+              <input id="ideasNiche" type="text" placeholder="مثال: أزياء، مطاعم، رياضة سكيت، عيادة..." />
+            </div>
+            <div>
+              <label>المنصة</label>
+              <select id="ideasPlatform">
+                <option value="فيسبوك">فيسبوك</option>
+                <option value="إنستغرام">إنستغرام</option>
+                <option value="تيك توك">تيك توك</option>
+                <option value="جميع المنصات">جميع المنصات</option>
+              </select>
+            </div>
+            <div>
+              <label>نوع الأفكار</label>
+              <select id="ideasType">
+                <option value="تعليمية تثقيفية">تعليمية تثقيفية</option>
+                <option value="تفاعلية">تفاعلية</option>
+                <option value="تسويقية وإعلانية">تسويقية وإعلانية</option>
+                <option value="توعوية">توعوية</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="primary" id="btnGenIdeas">توليد الأفكار</button>
+            <button type="button" class="copy-btn" data-target="out-ideas">نسخ الأفكار</button>
+          </div>
+          <div id="out-ideas" class="output"></div>
         </div>
       </section>
     </main>
   </div>
 
   <script>
-    let sessionApiKey = '';
-    let cachedModels = [];
+    const WORKER_URL = 'https://YOUR-WORKER-SUBDOMAIN.workers.dev';
+    const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+    const IMAGE_MODEL = 'gemini-3.1-flash-lite-image';
+
+    const STATS_STORAGE_KEY = 'snaptrend_session_stats_v2';
+    const AUTH_STORAGE_KEY = 'snaptrend_access_code_v1';
+
+    let sessionAccessCode = '';
     let sourceImage = null;
     let sourceImageFile = null;
-    let reelsMediaFile = null;
     let lastGeneratedImageDataUrl = '';
-
-    const STATS_STORAGE_KEY = 'snaptrend_session_stats_v1';
-    let stats = { copy: 0, image: 0, reels: 0, ads: 0, platforms: { fb: 0, ig: 0, tt: 0 } };
-
-    const NON_TEXT_MODEL_RE = /(tts|audio|imagen|veo|embedding|live|aqa|robotics|computer-use)/i;
-    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
-    const TOOL_MODEL_RULES = {
-      copy:  { score: m => (/flash-lite/i.test(m) ? 0 : /flash/i.test(m) ? 2 : 9) + (/gemma/i.test(m) ? 5 : 0), timeout: 9000 },
-      promo: { score: m => (/flash-lite/i.test(m) ? 0 : /flash/i.test(m) ? 2 : 9) + (/gemma/i.test(m) ? 5 : 0), timeout: 10000 },
-      ads:   { score: m => (/flash-lite/i.test(m) ? 1 : /flash/i.test(m) ? 0 : 8) + (/gemma/i.test(m) ? 5 : 0), timeout: 11000 },
-      reels: { score: m => (/2\.0-flash|2\.5-flash|flash-latest/i.test(m) ? 0 : /flash/i.test(m) ? 2 : 9) + (/gemma/i.test(m) ? 12 : 0), timeout: 12000 },
-      image: { score: m => (/image/i.test(m) ? 0 : /flash/i.test(m) ? 3 : 9), timeout: 18000 }
-    };
+    let stats = { copy: 0, image: 0, replies: 0, ads: 0, platforms: { fb: 0, ig: 0, tt: 0 } };
 
     function loadStats() {
       try {
@@ -428,7 +503,7 @@
         stats = {
           copy: Math.max(0, Number(p.copy) || 0),
           image: Math.max(0, Number(p.image) || 0),
-          reels: Math.max(0, Number(p.reels) || 0),
+          replies: Math.max(0, Number(p.replies) || 0),
           ads: Math.max(0, Number(p.ads) || 0),
           platforms: {
             fb: Math.max(0, Number(p.platforms?.fb) || 0),
@@ -443,6 +518,25 @@
       try { sessionStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats)); } catch {}
     }
 
+    function syncAccessCode() {
+      const input = document.getElementById('accessCodeInput');
+      sessionAccessCode = (input?.value || '').trim();
+      try {
+        if (sessionAccessCode) localStorage.setItem(AUTH_STORAGE_KEY, sessionAccessCode);
+        else localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch {}
+
+      const dot = document.getElementById('keyDot');
+      const status = document.getElementById('keyStatus');
+      if (sessionAccessCode) {
+        dot?.classList.add('ok');
+        if (status) status.textContent = 'متصل بالوسيط';
+      } else {
+        dot?.classList.remove('ok');
+        if (status) status.textContent = 'بانتظار الكود';
+      }
+    }
+
     function mapPlatformKey(label = '') {
       if (/إنستغرام|instagram/i.test(label)) return 'ig';
       if (/تيك توك|tiktok/i.test(label)) return 'tt';
@@ -452,13 +546,8 @@
     function renderDashboard() {
       document.getElementById('statCopy').textContent = stats.copy;
       document.getElementById('statImage').textContent = stats.image;
-      document.getElementById('statReels').textContent = stats.reels;
+      document.getElementById('statReplies').textContent = stats.replies;
       document.getElementById('statAds').textContent = stats.ads;
-
-      document.getElementById('inCopy').value = stats.copy;
-      document.getElementById('inImage').value = stats.image;
-      document.getElementById('inReels').value = stats.reels;
-      document.getElementById('inAds').value = stats.ads;
 
       const totalP = stats.platforms.fb + stats.platforms.ig + stats.platforms.tt;
       const pctFb = totalP ? Math.round((stats.platforms.fb / totalP) * 100) : 0;
@@ -473,39 +562,23 @@
       document.getElementById('barIg').style.width = `${pctIg}%`;
       document.getElementById('barTt').style.width = `${pctTt}%`;
 
-      const totalOps = stats.copy + stats.image + stats.reels + stats.ads;
+      const totalOps = stats.copy + stats.image + stats.replies + stats.ads;
       document.getElementById('dashHint').textContent = totalOps
         ? `إجمالي العمليات المولّدة في هذه الجلسة: ${totalOps}`
-        : 'لا توجد عمليات توليد مسجلة بعد — أضف مفتاح API وابدأ التوليد.';
+        : 'لا توجد عمليات توليد مسجلة بعد — أضف كود الدخول وابدأ.';
     }
 
     function recordGeneration(tool, platformLabel = 'فيسبوك') {
-      if (!sessionApiKey) return;
       if (tool === 'copy') stats.copy += 1;
       else if (tool === 'image') stats.image += 1;
-      else if (tool === 'reels') stats.reels += 1;
-      else if (tool === 'promo' || tool === 'ads') stats.ads += 1;
+      else if (tool === 'replies') stats.replies += 1;
+      else if (tool === 'promo' || tool === 'ads' || tool === 'ideas') stats.ads += 1;
       stats.platforms[mapPlatformKey(platformLabel)] += 1;
       saveStats();
       renderDashboard();
     }
 
-    function updateStats() {
-      stats.copy = Math.max(0, parseInt(document.getElementById('inCopy').value || '0', 10));
-      stats.image = Math.max(0, parseInt(document.getElementById('inImage').value || '0', 10));
-      stats.reels = Math.max(0, parseInt(document.getElementById('inReels').value || '0', 10));
-      stats.ads = Math.max(0, parseInt(document.getElementById('inAds').value || '0', 10));
-      saveStats();
-      renderDashboard();
-    }
-
-    function resetStats() {
-      stats = { copy: 0, image: 0, reels: 0, ads: 0, platforms: { fb: 0, ig: 0, tt: 0 } };
-      saveStats();
-      renderDashboard();
-    }
-
-    function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+    function fetchWithTimeout(url, options = {}, timeoutMs = 18000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
@@ -518,115 +591,32 @@
       btn?.classList.add('active');
     }
 
-    async function saveApiKey() {
-      sessionApiKey = document.getElementById('apiKeyInput').value.trim();
-      cachedModels = [];
-      const dot = document.getElementById('keyDot');
-      const status = document.getElementById('keyStatus');
-      const sel = document.getElementById('modelSelect');
-      sel.innerHTML = '<option value="">تلقائي حسب التبويب (الأقل تكلفة)</option>';
-
-      if (!sessionApiKey) {
-        dot.classList.remove('ok');
-        status.textContent = 'بدون مفتاح (BYOK)';
-        return;
+    async function callWorkerRaw(payload, timeoutMs = 18000) {
+      if (!WORKER_URL || WORKER_URL.includes('YOUR-WORKER-SUBDOMAIN')) {
+        throw new Error('NO_WORKER');
       }
+      const headers = { 'Content-Type': 'application/json' };
+      if (sessionAccessCode) headers['x-access-code'] = sessionAccessCode;
 
-      status.textContent = 'جاري فحص المفتاح...';
-      try {
-        const models = await fetchAllModels(true);
-        models.forEach(name => {
-          const opt = document.createElement('option');
-          opt.value = name;
-          opt.textContent = name;
-          sel.appendChild(opt);
-        });
-        dot.classList.add('ok');
-        status.textContent = 'جاهز (توجيه تلقائي)';
-      } catch {
-        dot.classList.remove('ok');
-        status.textContent = 'تعذر التحقق من المفتاح';
-      }
+      const res = await fetchWithTimeout(WORKER_URL, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      }, timeoutMs);
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || 'WORKER_ERROR');
+      return data;
     }
 
-    function clearApiKey() {
-      sessionApiKey = '';
-      cachedModels = [];
-      document.getElementById('apiKeyInput').value = '';
-      document.getElementById('modelSelect').innerHTML = '<option value="">تلقائي حسب التبويب (الأقل تكلفة)</option>';
-      document.getElementById('keyDot').classList.remove('ok');
-      document.getElementById('keyStatus').textContent = 'بدون مفتاح (BYOK)';
-    }
-
-    async function fetchAllModels(force = false) {
-      if (!force && cachedModels.length) return cachedModels;
-      const endpoints = [
-        `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(sessionApiKey)}`,
-        `https://generativelanguage.googleapis.com/v1/models?key=${encodeURIComponent(sessionApiKey)}`
-      ];
-      for (const url of endpoints) {
-        try {
-          const res = await fetchWithTimeout(url, {}, 6500);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const list = (data.models || [])
-            .filter(m => !Array.isArray(m.supportedGenerationMethods) || m.supportedGenerationMethods.includes('generateContent'))
-            .map(m => String(m.name || '').replace(/^models\//, ''))
-            .filter(Boolean);
-          if (list.length) {
-            cachedModels = list;
-            return list;
-          }
-        } catch {}
-      }
-      return ['gemini-2.0-flash-lite', 'gemini-2.0-flash'];
-    }
-
-    function rankModelsForTool(models, toolName) {
-      const rule = TOOL_MODEL_RULES[toolName] || TOOL_MODEL_RULES.copy;
-      const filtered = models.filter(m => !NON_TEXT_MODEL_RE.test(m) || (toolName === 'image' && /image/i.test(m)));
-      const pool = filtered.length ? filtered : models;
-      return [...pool].sort((a, b) => rule.score(a) - rule.score(b)).slice(0, 4);
-    }
-
-    async function callGemini(prompt, extraParts = [], toolName = 'copy') {
-      if (!sessionApiKey) throw new Error('NO_KEY');
-
-      const manual = document.getElementById('modelSelect')?.value?.trim();
-      const allModels = await fetchAllModels();
-      const ranked = rankModelsForTool(allModels, toolName);
-      const candidates = manual ? [manual, ...ranked.filter(m => m !== manual)] : ranked;
-      const timeoutMs = (TOOL_MODEL_RULES[toolName] || TOOL_MODEL_RULES.copy).timeout;
-
-      for (const model of candidates) {
-        for (const ver of ['v1beta', 'v1']) {
-          try {
-            const url = `https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(sessionApiKey)}`;
-            const res = await fetchWithTimeout(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, ...extraParts] }] })
-            }, timeoutMs);
-
-            if (res.ok) {
-              const data = await res.json();
-              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (text && text.trim()) {
-                const dot = document.getElementById('keyDot');
-                const status = document.getElementById('keyStatus');
-                if (dot) dot.classList.add('ok');
-                if (status) status.textContent = `${toolName}: ${model}`;
-                return text.trim();
-              }
-            }
-            if (res.status === 401 || res.status === 403) throw new Error('AUTH_ERROR');
-            if (res.status === 429) await sleep(500);
-          } catch (err) {
-            if (err?.message === 'AUTH_ERROR') throw err;
-          }
-        }
-      }
-      throw new Error('FAILED_ALL');
+    async function callGemini(prompt, extraParts = []) {
+      const data = await callWorkerRaw({
+        model: DEFAULT_MODEL,
+        contents: [{ role: 'user', parts: [{ text: prompt }, ...extraParts] }]
+      }, 16000);
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text || !text.trim()) throw new Error('EMPTY_RESPONSE');
+      return text.trim();
     }
 
     function fileToBase64(file) {
@@ -664,8 +654,8 @@
       ctx.clearRect(0, 0, tw, th);
 
       if (!sourceImage) {
-        ctx.fillStyle = '#121826'; ctx.fillRect(0, 0, tw, th);
-        ctx.fillStyle = '#9aa6c2'; ctx.font = 'bold 36px Tahoma, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#14161a'; ctx.fillRect(0, 0, tw, th);
+        ctx.fillStyle = '#facc15'; ctx.font = 'bold 36px Tahoma, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(`${tw} × ${th}`, tw / 2, th / 2);
         return;
       }
@@ -676,7 +666,7 @@
         const dh = sourceImage.height * scCover;
         ctx.drawImage(sourceImage, (tw - dw) / 2, (th - dh) / 2, dw, dh);
       } else {
-        ctx.save(); ctx.filter = 'blur(30px)';
+        ctx.save(); ctx.filter = 'blur(28px)';
         const scCover = Math.max(tw / sourceImage.width, th / sourceImage.height);
         ctx.drawImage(sourceImage, (tw - sourceImage.width * scCover) / 2, (th - sourceImage.height * scCover) / 2, sourceImage.width * scCover, sourceImage.height * scCover);
         ctx.restore();
@@ -688,66 +678,61 @@
       }
     }
 
-    async function generateImageWithGemini(btn) {
+    async function generateImageWithWorker(btn) {
       const outEl = document.getElementById('out-image');
       const imgOut = document.getElementById('geminiImageOut');
       const canvas = document.getElementById('resizeCanvas');
-      const ratio = document.getElementById('imgRatio').value;
+      const ratioSelect = document.getElementById('imgRatio');
+      const ratio = ratioSelect.value;
+      const platform = ratioSelect.selectedOptions?.[0]?.dataset?.platform || 'فيسبوك';
       const fillMode = document.getElementById('imgFillMode').value;
 
       if (!sourceImageFile) { outEl.textContent = 'يرجى اختيار صورة أصلية أولاً.'; return; }
-      if (!sessionApiKey) { outEl.textContent = 'يرجى إدخال مفتاح API في الشريط العلوي أولاً.'; return; }
 
       if (btn) btn.disabled = true;
-      outEl.textContent = 'جاري ضبط الصورة عبر Gemini...';
+      outEl.textContent = 'جاري ضبط وتوزيع الصورة للقياس المطلوب...';
 
       try {
         const b64 = await fileToBase64(sourceImageFile);
-        const allModels = await fetchAllModels();
-        const imgModels = allModels.filter(m => /image|flash-image/i.test(m)).slice(0, 3);
         const prompt =
-          `Adapt this image to exact dimensions ${ratio} using ${fillMode === 'cover' ? 'seamless full-bleed framing' : 'soft blurred edge extension'}. ` +
-          `Do NOT change faces, eyes, people, or original text.`;
+          `Adapt this image for ${platform} to exact dimensions ${ratio} using ${fillMode === 'cover' ? 'seamless full-bleed framing' : 'soft blurred edge extension'}. ` +
+          `Preserve original layout, colors, faces, logos, and text cleanly without altering the design.`;
 
-        for (const model of imgModels) {
-          for (const ver of ['v1beta', 'v1']) {
-            try {
-              const url = `https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(sessionApiKey)}`;
-              const res = await fetchWithTimeout(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: sourceImageFile.type || 'image/png', data: b64 } }] }],
-                  generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
-                })
-              }, 18000);
+        const data = await callWorkerRaw({
+          model: IMAGE_MODEL,
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: sourceImageFile.type || 'image/png', data: b64 } }
+            ]
+          }],
+          generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+        }, 22000);
 
-              if (res.ok) {
-                const data = await res.json();
-                const parts = data?.candidates?.[0]?.content?.parts || [];
-                const inline = (parts.find(p => p.inlineData?.data || p.inline_data?.data)?.inlineData) ||
-                               (parts.find(p => p.inlineData?.data || p.inline_data?.data)?.inline_data);
-                if (inline?.data) {
-                  const dataUrl = `data:${inline.mimeType || inline.mime_type || 'image/png'};base64,${inline.data}`;
-                  lastGeneratedImageDataUrl = dataUrl;
-                  imgOut.src = dataUrl;
-                  imgOut.style.display = 'block';
-                  canvas.style.display = 'none';
-                  recordGeneration('image', 'فيسبوك');
-                  outEl.textContent = `تم ضبط الصورة للقياس ${ratio} عبر Gemini (${model}).`;
-                  return;
-                }
-              }
-            } catch {}
-          }
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const inlinePart = parts.find(p => p.inlineData?.data || p.inline_data?.data);
+        const inline = inlinePart?.inlineData || inlinePart?.inline_data;
+
+        if (inline?.data) {
+          const mime = inline.mimeType || inline.mime_type || 'image/png';
+          const dataUrl = `data:${mime};base64,${inline.data}`;
+          lastGeneratedImageDataUrl = dataUrl;
+          imgOut.src = dataUrl;
+          imgOut.style.display = 'block';
+          canvas.style.display = 'none';
+          recordGeneration('image', platform);
+          outEl.textContent = `تم ضبط الصورة لقياس ${platform} (${ratio}) مع الحفاظ على التصميم.`;
+          return;
         }
-
+        throw new Error('NO_IMAGE');
+      } catch {
         renderResizedCanvas();
         canvas.style.display = 'block';
         imgOut.style.display = 'none';
         lastGeneratedImageDataUrl = canvas.toDataURL('image/png');
-        recordGeneration('image', 'فيسبوك');
-        outEl.textContent = `تم ضبط الصورة محلياً للقياس ${ratio} بدون إطار مزعج.`;
+        recordGeneration('image', platform);
+        outEl.textContent = `تم ضبط الصورة محلياً لقياس ${platform} (${ratio}) بتوزيع متوازن.`;
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -780,83 +765,62 @@
       a.click();
     }
 
-    function previewReelsMedia() {
-      const file = document.getElementById('reelsFile').files?.[0];
-      reelsMediaFile = file || null;
-      const box = document.getElementById('reelsPreviewBox');
-      const img = document.getElementById('reelsPreviewImg');
-      const vid = document.getElementById('reelsPreviewVid');
-
-      if (!file) { box.style.display = 'none'; img.style.display = 'none'; vid.style.display = 'none'; return; }
-      const url = URL.createObjectURL(file);
-      box.style.display = 'block';
-      if (file.type.startsWith('image/')) { img.src = url; img.style.display = 'block'; vid.style.display = 'none'; }
-      else if (file.type.startsWith('video/')) { vid.src = url; vid.style.display = 'block'; img.style.display = 'none'; }
-    }
-
-    async function runReelsFromMedia(btn) {
-      const outEl = document.getElementById('out-reels');
-      const platform = document.getElementById('reelsPlatform').value;
-      const notes = document.getElementById('reelsPrompt').value.trim();
-
-      if (!reelsMediaFile && !notes) { outEl.textContent = 'يرجى إرفاق صورة أو فيديو أولاً.'; return; }
-      if (!sessionApiKey) { outEl.textContent = 'يرجى إدخال مفتاح API في الشريط العلوي أولاً.'; return; }
-
-      if (btn) btn.disabled = true;
-      outEl.textContent = 'جاري تحليل الملف وتجهيز سيناريو الريلز...';
-
-      const extraParts = [];
-      if (reelsMediaFile && reelsMediaFile.type.startsWith('image/')) {
-        const b64 = await fileToBase64(reelsMediaFile);
-        extraParts.push({ inline_data: { mime_type: reelsMediaFile.type, data: b64 } });
-      }
-
-      const prompt =
-        `أنت مخرج محتوى قصير لمنصة ${platform}. اكتب باختصار: 1) خطاف أول 3 ثوانٍ، 2) سيناريو المشاهد، 3) نص على الشاشة، 4) CTA. ` +
-        (notes ? `ملاحظات: ${notes}` : '');
-
-      try {
-        outEl.textContent = await callGemini(prompt, extraParts, 'reels');
-        recordGeneration('reels', platform);
-      } catch (err) {
-        outEl.textContent = err.message === 'NO_KEY'
-          ? 'يرجى إدخال مفتاح API في الشريط العلوي أولاً.'
-          : 'الخدمة مشغولة حالياً، يرجى إعادة المحاولة بعد لحظات.';
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
     async function runGeminiTool(tool, btn) {
-      const outMap = { copy: 'out-copy', promo: 'out-promo', ads: 'out-ads' };
+      const outMap = { copy: 'out-copy', replies: 'out-replies', promo: 'out-promo', ads: 'out-ads', ideas: 'out-ideas' };
       const outEl = document.getElementById(outMap[tool]);
       if (btn) btn.disabled = true;
       outEl.textContent = 'جاري التوليد...';
 
       let prompt = '';
       let platformLabel = 'فيسبوك';
+      const extraParts = [];
+
       if (tool === 'copy') {
         platformLabel = document.getElementById('copyPlatform').value;
-        const tone = document.getElementById('copyTone').value;
-        const topic = document.getElementById('copyPrompt').value.trim() || 'إعلان ترويجي';
-        prompt = `اكتب نصاً إعلانياً لمنصة ${platformLabel} بنبرة ${tone} حول: ${topic}`;
+        const copyType = document.getElementById('copyType').value;
+        const topic = document.getElementById('copyPrompt').value.trim();
+        prompt =
+          `أنت كاتب محتوى محترف. المطلوب: ${copyType} لمنصة ${platformLabel}. ` +
+          `إذا كان الاختيار "النص الإعلامي (العراقي التسويقي)" فاستخدم لهجة عراقية إعلانية مباشرة وجذابة. ` +
+          `اكتب النص فقط بدون مقدمات أو إضافات أو أخطاء لغوية أو أسئلة: ${topic}`;
+      } else if (tool === 'replies') {
+        const tone = document.getElementById('replyTone').value;
+        const goal = document.getElementById('replyGoal').value;
+        const comment = document.getElementById('replyInput').value.trim();
+        prompt =
+          `اكتب رداً مثالياً واحترافياً على التعليق أو الرسالة التالية. نوع الرد: ${tone}. هدف الرد: ${goal}. ` +
+          `يجب أن يعالج أو يحل مشكلة المستخدم مباشرة، ولا توجه أي سؤال في نهاية الرد، واكتفِ بالرد فقط:\n${comment}`;
       } else if (tool === 'promo') {
         platformLabel = document.getElementById('promoPlatform').value;
         const loc = document.getElementById('promoLocation').value;
-        const details = document.getElementById('promoPrompt').value.trim() || 'عرض ترويجي';
-        prompt = `ابنِ نصاً إعلانياً وخطة ترويج وميزانية مقترحة لمنصة ${platformLabel} في ${loc}. التفاصيل: ${details}`;
+        const details = document.getElementById('promoPrompt').value.trim();
+        const file = document.getElementById('promoFile')?.files?.[0];
+        if (file && file.type.startsWith('image/')) {
+          const b64 = await fileToBase64(file);
+          extraParts.push({ inline_data: { mime_type: file.type, data: b64 } });
+        }
+        prompt =
+          `أنت خبير إعلانات رقمية. ضع خطة عملية مبنية على دراسة تحليل احترافية لترويج الإعلانات على ${platformLabel} في ${loc} ` +
+          `(الجمهور، الهيكلة، الميزانية، التحسين، والاختبار) بناءً على المرفق والنص التالي فقط، بدون نص زائد أو مقدمات أو أسئلة:\n${details}`;
       } else if (tool === 'ads') {
-        const metrics = document.getElementById('adsPrompt').value.trim() || 'بيانات حملة';
-        prompt = `حلل بيانات الحملة التالية واقترح تحسينات عملية: ${metrics}`;
+        const metrics = document.getElementById('adsPrompt').value.trim();
+        prompt = `حلل بيانات الحملة التالية بدقة وقدم خطوات تحسين عملية مختصرة:\n${metrics}`;
+      } else if (tool === 'ideas') {
+        const niche = document.getElementById('ideasNiche').value.trim();
+        platformLabel = document.getElementById('ideasPlatform').value;
+        const ideaType = document.getElementById('ideasType').value;
+        prompt =
+          `أنت مخطط محتوى رقمي. قدم أفكار منشورات قوية لمجال "${niche}" على "${platformLabel}" بنوع "${ideaType}" ` +
+          `مبنية على دراسات وتحليلات من مواقع عالمية مع اقتراحات عناوين وزوايا تنفيذ، بدون مقدمات أو أسئلة، واكتفِ بالرد فقط.`;
       }
 
       try {
-        outEl.textContent = await callGemini(prompt, [], tool);
+        outEl.textContent = await callGemini(prompt, extraParts);
         recordGeneration(tool, platformLabel);
       } catch (err) {
-        outEl.textContent = err.message === 'NO_KEY'
-          ? 'يرجى إدخال مفتاح API في الشريط العلوي أولاً.'
-          : 'الخدمة مشغولة حالياً، يرجى إعادة المحاولة بعد لحظات.';
+        outEl.textContent = err.message === 'NO_WORKER'
+          ? 'يرجى ضبط رابط Cloudflare Worker داخل WORKER_URL أولاً.'
+          : 'تعذر إتمام الطلب حالياً، يرجى التحقق من كود الدخول أو إعدادات الوسيط.';
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -872,44 +836,32 @@
       });
     }
 
-    async function runSpeedCheck() {
-      const rawUrl = document.getElementById('speedUrl').value.trim();
-      const out = document.getElementById('out-speed');
-      if (!rawUrl) { out.textContent = 'يرجى إدخال رابط موقع صالح أولاً.'; return; }
-      const url = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
-      out.textContent = `جاري فحص ${url} ...`;
-      const start = performance.now();
-      try {
-        await fetchWithTimeout(url, { mode: 'no-cors', cache: 'no-store' }, 8000);
-        const elapsed = Math.round(performance.now() - start);
-        const rating = elapsed < 500 ? 'ممتاز' : elapsed < 1200 ? 'متوسط' : 'بطيء نسبياً';
-        out.textContent = `الرابط: ${url}\nزمن الاستجابة التقريبي: ${elapsed} ms (${rating})`;
-      } catch {
-        out.textContent = 'تعذر إتمام الطلب المباشر (قد يكون بسبب CORS أو حظر الشبكة).';
-      }
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab, btn));
       });
-      document.getElementById('btnSaveKey')?.addEventListener('click', saveApiKey);
-      document.getElementById('btnClearKey')?.addEventListener('click', clearApiKey);
-      document.getElementById('btnUpdateStats')?.addEventListener('click', updateStats);
-      document.getElementById('btnResetStats')?.addEventListener('click', resetStats);
+
+      const savedCode = localStorage.getItem(AUTH_STORAGE_KEY) || '';
+      const codeInput = document.getElementById('accessCodeInput');
+      if (codeInput && savedCode) codeInput.value = savedCode;
+      syncAccessCode();
+      codeInput?.addEventListener('change', syncAccessCode);
+      codeInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') syncAccessCode();
+      });
+
       document.getElementById('btnGenCopy')?.addEventListener('click', function () { runGeminiTool('copy', this); });
+      document.getElementById('btnGenReply')?.addEventListener('click', function () { runGeminiTool('replies', this); });
       document.getElementById('btnGenPromo')?.addEventListener('click', function () { runGeminiTool('promo', this); });
       document.getElementById('btnGenAds')?.addEventListener('click', function () { runGeminiTool('ads', this); });
-      document.getElementById('btnGenImage')?.addEventListener('click', function () { generateImageWithGemini(this); });
+      document.getElementById('btnGenIdeas')?.addEventListener('click', function () { runGeminiTool('ideas', this); });
+      document.getElementById('btnGenImage')?.addEventListener('click', function () { generateImageWithWorker(this); });
       document.getElementById('btnDlPng')?.addEventListener('click', () => downloadResultImage('image/png', 'png'));
       document.getElementById('btnDlWebp')?.addEventListener('click', () => downloadResultImage('image/webp', 'webp'));
-      document.getElementById('btnGenReels')?.addEventListener('click', function () { runReelsFromMedia(this); });
-      document.getElementById('btnSpeedCheck')?.addEventListener('click', runSpeedCheck);
 
       document.getElementById('imgFile')?.addEventListener('change', previewResizeSource);
       document.getElementById('imgRatio')?.addEventListener('change', renderResizedCanvas);
       document.getElementById('imgFillMode')?.addEventListener('change', renderResizedCanvas);
-      document.getElementById('reelsFile')?.addEventListener('change', previewReelsMedia);
 
       document.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', () => copyText(btn.dataset.target, btn));
